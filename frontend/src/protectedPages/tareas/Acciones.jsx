@@ -77,7 +77,7 @@ const Acciones = () => {
                 investigacionForm.append("archivos", nuevaInvestigacion.archivos);
             }
 
-            const response = await axios.post("http://localhost:5000/investigaciones", investigacionForm, { headers: { "Content-Type": "multipart/form-data" } });
+            const response = await axios.post("/investigaciones", investigacionForm, { headers: { "Content-Type": "multipart/form-data" } });
 
             setInvestigacionEnviada(true);
             setShowInvestigacionForm(false);
@@ -108,7 +108,7 @@ const Acciones = () => {
                 accionForm.append("archivos", nuevaAccion.archivos);
             }
 
-            const response = await axios.post("http://localhost:5000/accionesCorrectivas", accionForm, { headers: { "Content-Type": "multipart/form-data" } });
+            const response = await axios.post("/accionesCorrectivas", accionForm, { headers: { "Content-Type": "multipart/form-data" } });
 
             setAccionEnviada(true);
             setShowAccionForm(false);
@@ -151,7 +151,7 @@ const Acciones = () => {
 
         const getQueja = async (id) => {
             try {
-                const response = await axios.get(`http://localhost:5000/quejas/${id}`);
+                const response = await axios.get(`/quejas/${id}`);
 
                 if (response.data.queja) {
                     setQueja(response.data.queja[0]);
@@ -167,7 +167,7 @@ const Acciones = () => {
 
     const cerrarInvestigation = async (id) => {
         try {
-            const response = await axios.put(`http://localhost:5000/investigaciones/cerrar/${id}`);
+            const response = await axios.put(`/investigaciones/cerrar/${id}`);
             setInvestigacionEnviada(true)
 
         } catch (error) {
@@ -177,7 +177,7 @@ const Acciones = () => {
 
     const cerrarAccionCorrectiva = async (id) => {
         try {
-            const response = await axios.put(`http://localhost:5000/accionesCorrectivas/cerrar/${id}`);
+            const response = await axios.put(`/accionesCorrectivas/cerrar/${id}`);
             setAccionEnviada(true)
 
         } catch (error) {
@@ -203,7 +203,7 @@ const Acciones = () => {
         setAccionEnviada(false);
         const getAccionesCorrectivas = async (quejaId, usuarioId) => {
             try {
-                const response = await axios.get(`http://localhost:5000/accionesCorrectivas/queja?quejaid=${quejaId}&usuarioid=${usuarioId}`);
+                const response = await axios.get(`/accionesCorrectivas/queja?quejaid=${quejaId}&usuarioid=${usuarioId}`);
 
                 if (response.data.accionesCorrectivas) {
                     setAccionesCorrectivas(response.data.accionesCorrectivas)
@@ -222,7 +222,7 @@ const Acciones = () => {
         setInvestigacionEnviada(false)
         const getInvestigaciones = async (quejaId, usuarioId) => {
             try {
-                const response = await axios.get(`http://localhost:5000/investigaciones/queja?quejaid=${quejaId}&usuarioid=${usuarioId}`);
+                const response = await axios.get(`/investigaciones/queja?quejaid=${quejaId}&usuarioid=${usuarioId}`);
 
                 if (response.data.investigaciones) {
                     setInvestigaciones(response.data.investigaciones)

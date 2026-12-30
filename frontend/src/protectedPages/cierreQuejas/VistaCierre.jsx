@@ -33,7 +33,7 @@ const VistaCierre = () => {
         setQuejaCerrada(false);
         const getQueja = async (id) => {
             try {
-                const response = await axios.get(`http://localhost:5000/quejas/${id}`);
+                const response = await axios.get(`/quejas/${id}`);
 
                 if (response.data.queja) {
                     setQueja(response.data.queja[0]);
@@ -53,7 +53,7 @@ const VistaCierre = () => {
 
         const getAccionesCorrectivas = async (quejaId, usuarioId) => {
             try {
-                const response = await axios.get(`http://localhost:5000/accionesCorrectivas/queja?quejaid=${quejaId}&usuarioid=${usuarioId}`);
+                const response = await axios.get(`/accionesCorrectivas/queja?quejaid=${quejaId}&usuarioid=${usuarioId}`);
 
                 if (response.data.accionesCorrectivas) {
                     setAccionesCorrectivas(response.data.accionesCorrectivas)
@@ -65,7 +65,7 @@ const VistaCierre = () => {
 
         const getInvestigaciones = async (quejaId, usuarioId) => {
             try {
-                const response = await axios.get(`http://localhost:5000/investigaciones/queja?quejaid=${quejaId}&usuarioid=${usuarioId}`);
+                const response = await axios.get(`/investigaciones/queja?quejaid=${quejaId}&usuarioid=${usuarioId}`);
 
                 if (response.data.investigaciones) {
                     setInvestigaciones(response.data.investigaciones)
@@ -95,7 +95,7 @@ const VistaCierre = () => {
                 cancelButtonText: "Cancelar"
             }).then((result) => {
                 if (result.isConfirmed) {
-                    axios.put(`http://localhost:5000/quejas/confirmarCierre/${quejaId}`, { usuario_cierre: usuarioId }).then(result2 => {
+                    axios.put(`/quejas/confirmarCierre/${quejaId}`, { usuario_cierre: usuarioId }).then(result2 => {
 
                         Swal.fire({
                             title: "Solicitud cerrada!",

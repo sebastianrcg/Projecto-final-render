@@ -15,7 +15,7 @@ const Usuarios = () => {
     const cambiarEstado = async (id) => {
 
         try{
-            const response = await axios.put(`http://localhost:5000/usuarios/cambiarEstado/${id}`)
+            const response = await axios.put(`/usuarios/cambiarEstado/${id}`)
             setCambioEstado(true);
 
         } catch (error){
@@ -29,7 +29,7 @@ const Usuarios = () => {
         setCambioEstado(false);
         const getUsuarios = async () => {
             try{
-                const response = await axios.get("http://localhost:5000/usuarios");
+                const response = await axios.get("/usuarios");
 
                 if (response.data.usuarios){
                     setUsuarios(response.data.usuarios)

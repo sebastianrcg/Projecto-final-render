@@ -8,14 +8,14 @@ export const AuthProvider = ({ children }) => {
     const [loading, setLoading] = useState(true);
 
     const signOut = async () => {
-        await axios.post("http://localhost:5000/auth/logout");
+        await axios.post("/auth/logout");
         setSession(null);
     }
 
     useEffect(() => {
         const checkSession = async () => {
             try {
-                const response = await axios.get("http://localhost:5000/auth/session");
+                const response = await axios.get("/auth/session");
                 setSession({
                     user: response.data.user,
                     token: response.data.token

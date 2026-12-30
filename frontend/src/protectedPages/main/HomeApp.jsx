@@ -16,7 +16,7 @@ const HomeApp = () => {
         const getStats1 = async () => {
 
             try {
-                const response = await axios.get("http://localhost:5000/analytics/stats1");
+                const response = await axios.get("/analytics/stats1");
                 setStats1(response.data.stats);
 
             } catch (error) {
@@ -26,7 +26,7 @@ const HomeApp = () => {
 
         const getStats2 = async () => {
             try {
-                const response = await axios.get("http://localhost:5000/analytics/stats2");
+                const response = await axios.get("/analytics/stats2");
                 setStats2(response.data);
             } catch (error) {
 

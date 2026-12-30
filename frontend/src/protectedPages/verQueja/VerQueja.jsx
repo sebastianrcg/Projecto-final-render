@@ -14,7 +14,7 @@ const VerQueja = () => {
 
         const getQueja = async (id) => {
             try {
-                const response = await axios.get(`http://localhost:5000/quejas/${id}`);
+                const response = await axios.get(`/quejas/${id}`);
 
                 if (response.data.queja) {
                     setQueja(response.data.queja[0]);

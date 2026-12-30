@@ -24,7 +24,7 @@ const Tareas = () => {
         const getQuejasAsignadas = async (userId) => {
             try {
 
-                const response = await axios.get(`http://localhost:5000/quejas/asignadas/${userId}`);
+                const response = await axios.get(`/quejas/asignadas/${userId}`);
                 setPendientes(response.data.quejas);
 
             } catch (error) {
@@ -38,7 +38,7 @@ const Tareas = () => {
 
     const cerrarQueja = async (id) => {
         try {
-            const response = await axios.put(`http://localhost:5000/quejas/cierre/${id}`);
+            const response = await axios.put(`/quejas/cierre/${id}`);
 
             if (response.data.confirmar) {
 
@@ -52,7 +52,7 @@ const Tareas = () => {
                     cancelButtonText: "Cancelar"
                 }).then((result) => {
                     if (result.isConfirmed) {
-                        axios.put(`http://localhost:5000/quejas/cierreForzado/${id}`).then(result2 => {
+                        axios.put(`/quejas/cierreForzado/${id}`).then(result2 => {
                             setQuejaCerrada(true);
                             Swal.fire({
                                 title: "Solicitud cerrada!",
@@ -67,7 +67,7 @@ const Tareas = () => {
                 });
 
                 // if (window.confirm("Solicitud sin tareas creadas, seguro que quieres cerrar la solicitud")) {
-                //     const response2 = await axios.put(`http://localhost:5000/quejas/cierreForzado/${id}`);
+                //     const response2 = await axios.put(`/quejas/cierreForzado/${id}`);
                 //     setQuejaCerrada(true);
                 //     Swal.fire({
                 //         title: "Solicitud cerrada!",
@@ -98,7 +98,7 @@ const Tareas = () => {
 
         if (estado === "asignada") {
             try {
-                const response = await axios.put(`http://localhost:5000/quejas/cambioEstado/${id}`)
+                const response = await axios.put(`/quejas/cambioEstado/${id}`)
 
             } catch (error) {
 

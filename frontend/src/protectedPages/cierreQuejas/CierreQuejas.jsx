@@ -36,7 +36,7 @@ const CierreQuejas = () => {
                 cancelButtonText: "Cancelar"
             }).then((result) => {
                 if (result.isConfirmed) {
-                    axios.put(`http://localhost:5000/quejas/confirmarCierre/${quejaId}`, { usuario_cierre: usuarioId }).then(result2 => {
+                    axios.put(`/quejas/confirmarCierre/${quejaId}`, { usuario_cierre: usuarioId }).then(result2 => {
 
                         Swal.fire({
                             title: "Solicitud cerrada!",
@@ -58,7 +58,7 @@ const CierreQuejas = () => {
 
     const reabrirQueja = async (quejaId)=> {
         try {
-            const response = await axios.put(`http://localhost:5000/quejas/reabrir/${quejaId}`);
+            const response = await axios.put(`/quejas/reabrir/${quejaId}`);
             setQuejaCerrada(true);
 
         } catch (error) {
@@ -74,7 +74,7 @@ const CierreQuejas = () => {
 
         const getQuejasPorCerrar = async () => {
             try {
-                const response = await axios.get("http://localhost:5000/quejas/porconfirmar");
+                const response = await axios.get("/quejas/porconfirmar");
                 setQuejas(response.data.quejas);
             } catch (error) {
 

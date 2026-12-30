@@ -34,7 +34,7 @@ const QuejasRegistradas = () => {
         // id de queja, usuarioId
         // cambiar estado de queja con el ID a asignada, cambiar asignada a true, agregar id de usuario
         try{
-            const response = await axios.put(`http://localhost:5000/quejas/asignar/${quejaId}`, {usuarioId});
+            const response = await axios.put(`/quejas/asignar/${quejaId}`, {usuarioId});
             setAsignada(true)
 
         } catch (error) {
@@ -91,7 +91,7 @@ const QuejasRegistradas = () => {
 
         const getQuejas = async () => {
             try {
-                const response = await axios.get(`http://localhost:5000/quejas?pagina=${pagina}&limite=${limite}&categoria=${categoria}&estado=${estado}&orden=${orden}`);
+                const response = await axios.get(`/quejas?pagina=${pagina}&limite=${limite}&categoria=${categoria}&estado=${estado}&orden=${orden}`);
 
                 if (response.data.quejas) {
                     setQuejas(response.data.quejas)
