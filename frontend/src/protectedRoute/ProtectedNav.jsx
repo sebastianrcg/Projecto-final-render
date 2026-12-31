@@ -13,6 +13,7 @@ import { HiOutlineDocumentReport } from "react-icons/hi";
 import { VscCommentDiscussionSparkle } from "react-icons/vsc";
 import { SiGithubactions } from "react-icons/si";
 import { LuBookmarkCheck } from "react-icons/lu";
+import { RiCheckDoubleFill } from "react-icons/ri";
 
 
 const ProtectedNav = ({ style }) => {
