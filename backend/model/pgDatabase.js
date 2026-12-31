@@ -8,12 +8,19 @@ const Pool = require('pg').Pool;
 //     port: process.env.PG_PORT
 // });
 
+// const pool = new Pool({
+//     host: "localhost",
+//     user: "postgres",
+//     password: "postgres",
+//     database: "proyectoFinal",
+//     port: 5432
+// });
+
 const pool = new Pool({
-    host: "localhost",
-    user: "postgres",
-    password: "postgres",
-    database: "proyectoFinal",
-    port: 5432
+    connectionString: process.env.DATABASE_URL,
+    ssl: {
+        rejectUnauthorized: false //don't check for ssl cert
+    }
 });
 
 // PG_HOST=localhost
