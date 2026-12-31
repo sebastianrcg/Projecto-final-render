@@ -5,6 +5,7 @@ const morgan = require("morgan");
 const cors = require("cors");
 const helmet = require("helmet");
 const session = require("express-session");
+const path = require("path");
 
 const authRouter = require("./routes/auth.js");
 const usuariosRouter = require('./routes/usuarios.js');
@@ -18,6 +19,8 @@ const analyticsRouter = require("./routes/dashboard.js");
 const app = express();
 
 const PORT = process.env.PORT || 5000;
+
+app.use(express.static(path.join(__dirname, "../frontend/dist")));
 
 app.use(session({
     secret: process.env.SESSION_SECRET,
