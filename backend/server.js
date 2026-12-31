@@ -50,6 +50,11 @@ app.use("/accionesCorrectivas", accionesCorrectivasRouter);
 app.use("/analytics", analyticsRouter);
 
 
+//render rewrite redirect
+app.get("/{*splat}", (req, res) => {
+    res.sendFile(path.join(__dirname, "../frontend/dist/index.html"));
+});
+
 app.listen(PORT, ()=> { 
     console.log(`Server listening on http://localhost:${PORT}`)
 });
