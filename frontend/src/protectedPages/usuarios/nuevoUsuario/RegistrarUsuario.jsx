@@ -46,7 +46,7 @@ const RegistrarUsuario = () => {
         setErrorMsg("");
 
         try {
-            const response = await axios.post("/usuarios", { ...usuario, username: usuario.correo });
+            const response = await axios.post("/usuarios/", { ...usuario, username: usuario.correo });
             navigate("/app/usuarios")
         } catch (error) {
             if (error.response) {
