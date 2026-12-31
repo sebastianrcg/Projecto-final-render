@@ -28,7 +28,7 @@ const Tracking = () => {
         setData([]);
 
         try {
-            const response = await axios.get(`/tracking/${tracking}`);
+            const response = await axios.get(`/quejas/tracking/${tracking}`);
 
             if (response.data.queja.length === 0) {
                 setShowMessageBox(true);
