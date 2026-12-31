@@ -36,6 +36,8 @@ const ProtectedNav = ({ style }) => {
                 {/* <NavLink className={styles.link}><LuFileSearch /> <p>Investigacion</p></NavLink> */}
                 <NavLink to="/app/tareas" className={styles.link}><LuBookmarkCheck /><p>Tareas</p> </NavLink>
                 {/* <NavLink className={styles.link}><SiGithubactions /><p>Tareas</p> </NavLink> */}
+
+                {(session.user.role === "gerente") && <NavLink to="/app/cierreQuejas" className={styles.link}><RiCheckDoubleFill /><p>Cierre</p></NavLink>}
                 <NavLink className={styles.link}><HiOutlineDocumentReport /><p>Reportes</p></NavLink>
                 <NavLink className={styles.logOutBtn} onClick={signOut}>Cerrar sesion</NavLink>
             </nav>
